@@ -158,49 +158,121 @@
           </div>
         </div>
 
-        <!-- Thẻ tổng phần trăm hạn mức -->
+        <!-- Thẻ tổng quan hạn mức Tuần (tách riêng Gemini & Claude/GPT) -->
         <section id="hero-card" class="hero-glow border border-indigo-500/25 rounded-2xl p-4 sm:p-6 shadow-inner">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-5">
-            <div class="space-y-1.5 sm:space-y-2 flex-1 min-w-0">
-              <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-slate-400">TỔNG HẠN MỨC CÒN LẠI TRUNG BÌNH</div>
-              <div class="flex flex-wrap items-baseline gap-2">
-                <span id="overall-pct-val" class="text-4xl sm:text-5xl font-bold font-mono text-white tracking-tight">0%</span>
-                <span class="text-xs sm:text-base font-mono text-slate-400">/ 100% hạn mức</span>
-              </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-0.5 min-w-0">
+              <div id="hero-title" class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-slate-400">HẠN MỨC TUẦN CÒN LẠI</div>
+              <div id="hero-subtitle" class="text-[11px] text-slate-400/90">Ngân sách tuần độc lập cho từng nhóm mô hình</div>
             </div>
 
             <!-- Nút thao tác -->
-            <div class="grid grid-cols-2 md:flex md:flex-col gap-2 w-full md:w-auto shrink-0">
-              <button onclick="openPctModal()" class="px-3.5 sm:px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-medium shadow-[0_0_22px_rgba(79,70,229,0.5)] transition text-center">
+            <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0">
+              <button onclick="openPctModal()" class="px-3.5 sm:px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-medium shadow-[0_0_22px_rgba(79,70,229,0.5)] transition text-center">
                 ✎ Cập nhật %
               </button>
-              <button onclick="openAlertModal()" class="px-3.5 sm:px-5 py-2.5 rounded-xl bg-slate-900/75 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium transition text-center">
+              <button onclick="openAlertModal()" class="px-3.5 sm:px-4 py-2 rounded-xl bg-slate-900/75 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium transition text-center">
                 ⚙ Cài đặt cảnh báo
               </button>
             </div>
           </div>
 
-          <!-- Thanh phần trăm tổng trên thang 100% -->
-          <div class="mt-4 sm:mt-5 space-y-2">
-            <div class="relative w-full h-3 bg-slate-900/95 border border-slate-700/70 rounded-full overflow-hidden">
-              <div id="main-progress" class="h-full rounded-full progress-glow-normal transition-all duration-500" style="width: 0%;"></div>
-              <div class="pointer-events-none absolute inset-0 flex justify-evenly">
-                <span class="w-px h-full bg-slate-950/55"></span>
-                <span class="w-px h-full bg-slate-950/55"></span>
-                <span class="w-px h-full bg-slate-950/55"></span>
+          <!-- Hiển thị tách đôi 2 mốc Tuần: Gemini & Claude/GPT -->
+          <div id="hero-weekly-split" class="hidden mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Khối Gemini Tuần -->
+            <div class="rounded-xl bg-slate-950/55 border border-slate-800/80 p-3.5 sm:p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee] shrink-0"></span>
+                  <span class="text-xs font-semibold text-slate-200 truncate">Gemini · Tuần</span>
+                </div>
+                <span id="hero-gem-w-reset" class="text-[10px] font-mono text-slate-400 shrink-0">--</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <div class="flex items-baseline gap-1.5">
+                  <span id="hero-gem-w-val" class="text-3xl sm:text-4xl font-bold font-mono text-white tracking-tight">--%</span>
+                  <span class="text-xs font-mono text-slate-500">/ 100%</span>
+                </div>
+                <span id="hero-gem-5h-pill" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px] shrink-0">5h: --%</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="relative w-full h-2.5 bg-slate-900/95 border border-slate-700/70 rounded-full overflow-hidden">
+                  <div id="hero-gem-w-bar" class="h-full rounded-full progress-glow-normal transition-all duration-500" style="width: 0%;"></div>
+                  <div class="pointer-events-none absolute inset-0 flex justify-evenly">
+                    <span class="w-px h-full bg-slate-950/55"></span>
+                    <span class="w-px h-full bg-slate-950/55"></span>
+                    <span class="w-px h-full bg-slate-950/55"></span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
+                  <span id="hero-gem-w-used">Đã dùng: 0%</span>
+                  <span id="hero-gem-w-rem" class="text-slate-300">Còn: 0%</span>
+                </div>
               </div>
             </div>
-            <div class="flex items-center justify-between text-[10px] font-mono text-slate-500 select-none">
-              <span>0%</span>
-              <span>25%</span>
-              <span>50%</span>
-              <span>75%</span>
-              <span id="overall-used-label" class="text-slate-300">100%</span>
+
+            <!-- Khối Claude / GPT Tuần -->
+            <div class="rounded-xl bg-slate-950/55 border border-slate-800/80 p-3.5 sm:p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-indigo-400 shadow-[0_0_8px_#818cf8] shrink-0"></span>
+                  <span class="text-xs font-semibold text-slate-200 truncate">Claude / GPT · Tuần</span>
+                </div>
+                <span id="hero-cla-w-reset" class="text-[10px] font-mono text-slate-400 shrink-0">--</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <div class="flex items-baseline gap-1.5">
+                  <span id="hero-cla-w-val" class="text-3xl sm:text-4xl font-bold font-mono text-white tracking-tight">--%</span>
+                  <span class="text-xs font-mono text-slate-500">/ 100%</span>
+                </div>
+                <span id="hero-cla-5h-pill" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px] shrink-0">5h: --%</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="relative w-full h-2.5 bg-slate-900/95 border border-slate-700/70 rounded-full overflow-hidden">
+                  <div id="hero-cla-w-bar" class="h-full rounded-full progress-glow-normal transition-all duration-500" style="width: 0%;"></div>
+                  <div class="pointer-events-none absolute inset-0 flex justify-evenly">
+                    <span class="w-px h-full bg-slate-950/55"></span>
+                    <span class="w-px h-full bg-slate-950/55"></span>
+                    <span class="w-px h-full bg-slate-950/55"></span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
+                  <span id="hero-cla-w-used">Đã dùng: 0%</span>
+                  <span id="hero-cla-w-rem" class="text-slate-300">Còn: 0%</span>
+                </div>
+              </div>
             </div>
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] sm:text-xs text-slate-300 leading-relaxed pt-0.5">
-              <span id="percent-summary" class="break-words">Chưa có dữ liệu — hãy đăng nhập</span>
-              <span id="reset-summary" class="text-slate-400 shrink-0">Làm mới tiếp theo: --</span>
+          </div>
+
+          <!-- Dự phòng cho tài khoản đơn lẻ (API Key) hoặc khi chưa đăng nhập -->
+          <div id="hero-single-fallback" class="mt-4 space-y-3">
+            <div class="flex flex-wrap items-baseline gap-2">
+              <span id="overall-pct-val" class="text-4xl sm:text-5xl font-bold font-mono text-white tracking-tight">0%</span>
+              <span class="text-xs sm:text-base font-mono text-slate-400">/ 100% hạn mức</span>
             </div>
+            <div class="space-y-2">
+              <div class="relative w-full h-3 bg-slate-900/95 border border-slate-700/70 rounded-full overflow-hidden">
+                <div id="main-progress" class="h-full rounded-full progress-glow-normal transition-all duration-500" style="width: 0%;"></div>
+                <div class="pointer-events-none absolute inset-0 flex justify-evenly">
+                  <span class="w-px h-full bg-slate-950/55"></span>
+                  <span class="w-px h-full bg-slate-950/55"></span>
+                  <span class="w-px h-full bg-slate-950/55"></span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] font-mono text-slate-500 select-none">
+                <span>0%</span>
+                <span>25%</span>
+                <span>50%</span>
+                <span>75%</span>
+                <span id="overall-used-label" class="text-slate-300">100%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dòng trạng thái 5 Giờ & thời gian hồi gần nhất -->
+          <div class="mt-4 pt-3 border-t border-slate-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11px] sm:text-xs text-slate-300 leading-relaxed">
+            <span id="percent-summary" class="break-words">Chưa có dữ liệu — hãy đăng nhập</span>
+            <span id="reset-summary" class="text-slate-400 shrink-0">Làm mới tiếp theo: --</span>
           </div>
         </section>
 
@@ -554,14 +626,96 @@
         const g5 = resolveLimitPct(acc.quotaLimits.gemini.fiveHour);
         const cW = resolveLimitPct(acc.quotaLimits.claudeGpt.weekly);
         const c5 = resolveLimitPct(acc.quotaLimits.claudeGpt.fiveHour);
-        const avg = roundPct2((gW + g5 + cW + c5) / 4);
-        return { hasLimits: true, hasAnyData: true, gW, g5, cW, c5, avg };
+        const g5Disabled = Boolean((acc.quotaLimits.gemini.fiveHour && acc.quotaLimits.gemini.fiveHour.disabled) || (gW <= 0 && g5 <= 0));
+        const c5Disabled = Boolean((acc.quotaLimits.claudeGpt.fiveHour && acc.quotaLimits.claudeGpt.fiveHour.disabled) || (cW <= 0 && c5 <= 0));
+        const weeklyAvg = roundPct2((gW + cW) / 2);
+        const weeklyMin = roundPct2(Math.min(gW, cW));
+        return {
+          hasLimits: true,
+          hasAnyData: true,
+          gW,
+          g5,
+          cW,
+          c5,
+          g5Disabled,
+          c5Disabled,
+          weeklyAvg,
+          weeklyMin,
+          avg: weeklyAvg
+        };
       }
       if (acc && Number(acc.max) > 0) {
         const pct = roundPct2((Math.max(0, Number(acc.remaining) || 0) / Number(acc.max)) * 100);
-        return { hasLimits: false, hasAnyData: true, gW: pct, g5: pct, cW: pct, c5: pct, avg: pct };
+        return {
+          hasLimits: false,
+          hasAnyData: true,
+          gW: pct,
+          g5: pct,
+          cW: pct,
+          c5: pct,
+          g5Disabled: false,
+          c5Disabled: false,
+          weeklyAvg: pct,
+          weeklyMin: pct,
+          avg: pct
+        };
       }
-      return { hasLimits: false, hasAnyData: false, gW: 0, g5: 0, cW: 0, c5: 0, avg: 0 };
+      return {
+        hasLimits: false,
+        hasAnyData: false,
+        gW: 0,
+        g5: 0,
+        cW: 0,
+        c5: 0,
+        g5Disabled: false,
+        c5Disabled: false,
+        weeklyAvg: 0,
+        weeklyMin: 0,
+        avg: 0
+      };
+    }
+
+    function getSoonestResetAt(items) {
+      const now = Date.now();
+      let soonest = null;
+      let soonestMs = Infinity;
+      for (const item of items) {
+        if (!item || item.disabled || !item.resetAt) continue;
+        if (resolveLimitPct(item) >= 100) continue;
+        const ms = new Date(item.resetAt).getTime();
+        if (Number.isFinite(ms) && ms > now && ms < soonestMs) {
+          soonestMs = ms;
+          soonest = item.resetAt;
+        }
+      }
+      return soonest;
+    }
+
+    function getHeroNumberColorClass(pct) {
+      const val = roundPct2(pct);
+      if (val <= alertThreshold) return 'text-rose-400';
+      if (val <= 55) return 'text-amber-300';
+      return 'text-white';
+    }
+
+    function update5hPill(el, pct, disabled) {
+      if (!el) return;
+      if (disabled) {
+        el.className = 'px-1.5 py-0.5 rounded bg-slate-800/90 border border-slate-700/70 text-slate-400 font-mono text-[10px] shrink-0';
+        el.textContent = '5h: Tạm khóa';
+        return;
+      }
+      const val = roundPct2(pct);
+      if (val <= alertThreshold) {
+        el.className = 'px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/40 text-rose-300 font-mono text-[10px] font-semibold shrink-0';
+        el.textContent = `⚠ 5h: ${formatPct(val)}%`;
+      } else if (val <= 55) {
+        el.className = 'px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-300 font-mono text-[10px] shrink-0';
+        el.textContent = `5h: ${formatPct(val)}%`;
+      } else {
+        el.className = 'px-1.5 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 font-mono text-[10px] shrink-0';
+        el.textContent = `5h: ${formatPct(val)}%`;
+      }
     }
 
     function getAccountDataFingerprint(acc) {
@@ -813,18 +967,30 @@
       persistAccounts();
       updateAutoRefreshButtonUI();
 
+      const heroTitleEl = document.getElementById('hero-title');
+      const heroSubtitleEl = document.getElementById('hero-subtitle');
+      const heroSplitEl = document.getElementById('hero-weekly-split');
+      const heroFallbackEl = document.getElementById('hero-single-fallback');
+      const alertPill = document.getElementById('low-alert-pill');
+
       if (!acc) {
         document.getElementById('plan-name').textContent = '--';
         document.getElementById('current-avatar').textContent = '?';
         document.getElementById('current-acc-name').textContent = 'Chưa đăng nhập';
         document.getElementById('current-acc-email').textContent = 'Nhấn để đăng nhập';
         document.getElementById('provider-badge').textContent = 'Chưa kết nối';
+        heroTitleEl.textContent = 'HẠN MỨC TUẦN CÒN LẠI';
+        heroSubtitleEl.textContent = 'Đăng nhập để theo dõi hạn mức Gemini & Claude/GPT';
+        heroSplitEl.classList.add('hidden');
+        heroFallbackEl.classList.remove('hidden');
         document.getElementById('overall-pct-val').textContent = '0%';
         document.getElementById('main-progress').style.width = '0%';
+        document.getElementById('main-progress').className = 'h-full rounded-full progress-glow-normal transition-all duration-500';
         document.getElementById('overall-used-label').textContent = '100%';
         document.getElementById('percent-summary').textContent = 'Chưa có dữ liệu — hãy đăng nhập';
         document.getElementById('reset-summary').textContent = 'Làm mới tiếp theo: --';
-        document.getElementById('low-alert-pill').classList.add('hidden');
+        alertPill.classList.add('hidden');
+        alertPill.removeAttribute('title');
         renderAccountMenu();
         renderQuotaLimits(null);
         renderModelQuotas(null);
@@ -837,47 +1003,113 @@
       document.getElementById('current-acc-email').textContent = acc.email;
       document.getElementById('provider-badge').textContent = getProviderLabel(acc.provider, acc);
 
-      const { hasLimits, hasAnyData, gW, g5, cW, c5, avg } = getAccountPercentages(acc);
-      document.getElementById('overall-pct-val').textContent = hasAnyData
-        ? `${formatPct(avg)}%`
-        : '--%';
-      document.getElementById('main-progress').style.width = hasAnyData ? `${avg.toFixed(2)}%` : '0%';
-      document.getElementById('overall-used-label').textContent = hasAnyData
-        ? `100% (Đã dùng ${formatPct(roundPct2(100 - avg))}%)`
-        : '100%';
+      const { hasLimits, hasAnyData, gW, g5, cW, c5, g5Disabled, c5Disabled, avg } = getAccountPercentages(acc);
 
       if (hasLimits) {
-        const gemAvg = roundPct2((gW + g5) / 2);
-        const claAvg = roundPct2((cW + c5) / 2);
-        document.getElementById('percent-summary').textContent =
-          `Gemini: ${formatPct(gW)}% Tuần / ${formatPct(g5)}% 5h (TB ${formatPct(gemAvg)}%) • ` +
-          `Claude/GPT: ${formatPct(cW)}% Tuần / ${formatPct(c5)}% 5h (TB ${formatPct(claAvg)}%)`;
-        const next5h = acc.quotaLimits.gemini.fiveHour.resetAt || acc.quotaLimits.claudeGpt.fiveHour.resetAt;
-        document.getElementById('reset-summary').textContent = next5h
-          ? `Làm mới tiếp theo: ${formatShortRefresh(next5h)}`
-          : 'Tất cả hạn mức 5 giờ đều đầy 100%';
-      } else if (hasAnyData) {
-        document.getElementById('percent-summary').textContent = `Còn lại ${formatPct(avg)}% trên 100% hạn mức`;
-        document.getElementById('reset-summary').textContent = acc.resetDays
-          ? `Làm mới sau ${acc.resetDays} ngày`
-          : 'Làm mới tiếp theo: --';
-      } else {
-        document.getElementById('percent-summary').textContent = 'Chưa có dữ liệu đồng bộ từ máy chủ Ubuntu / Cloud Vault';
-        document.getElementById('reset-summary').textContent = 'Làm mới tiếp theo: --';
-      }
+        heroTitleEl.textContent = 'HẠN MỨC TUẦN CÒN LẠI';
+        heroSubtitleEl.textContent = 'Tách riêng 2 nhóm độc lập · Không trộn mốc 5 giờ';
+        heroSplitEl.classList.remove('hidden');
+        heroFallbackEl.classList.add('hidden');
 
-      const bar = document.getElementById('main-progress');
-      const alertPill = document.getElementById('low-alert-pill');
-      if (hasAnyData && avg <= alertThreshold) {
-        bar.className = 'h-full rounded-full progress-glow-low transition-all duration-500';
-        alertPill.classList.remove('hidden');
-        alertPill.textContent = `Cảnh báo < ${alertThreshold}%`;
-      } else if (hasAnyData && avg <= 55) {
-        bar.className = 'h-full rounded-full progress-glow-warn transition-all duration-500';
-        alertPill.classList.add('hidden');
+        // Gemini Tuần
+        const gemValEl = document.getElementById('hero-gem-w-val');
+        const gemBarEl = document.getElementById('hero-gem-w-bar');
+        gemValEl.textContent = `${formatPct(gW)}%`;
+        gemValEl.className = `text-3xl sm:text-4xl font-bold font-mono tracking-tight ${getHeroNumberColorClass(gW)}`;
+        gemBarEl.style.width = `${gW.toFixed(2)}%`;
+        gemBarEl.className = `h-full rounded-full ${getBarGlowClass(gW, false)} transition-all duration-500`;
+        document.getElementById('hero-gem-w-used').textContent = `Đã dùng: ${formatPct(roundPct2(100 - gW))}%`;
+        document.getElementById('hero-gem-w-rem').textContent = `Còn: ${formatPct(gW)}%`;
+        document.getElementById('hero-gem-w-reset').textContent = gW >= 100
+          ? 'Đầy 100%'
+          : `Hồi: ${formatShortRefresh(acc.quotaLimits.gemini.weekly && acc.quotaLimits.gemini.weekly.resetAt)}`;
+        update5hPill(document.getElementById('hero-gem-5h-pill'), g5, g5Disabled);
+
+        // Claude / GPT Tuần
+        const claValEl = document.getElementById('hero-cla-w-val');
+        const claBarEl = document.getElementById('hero-cla-w-bar');
+        claValEl.textContent = `${formatPct(cW)}%`;
+        claValEl.className = `text-3xl sm:text-4xl font-bold font-mono tracking-tight ${getHeroNumberColorClass(cW)}`;
+        claBarEl.style.width = `${cW.toFixed(2)}%`;
+        claBarEl.className = `h-full rounded-full ${getBarGlowClass(cW, false)} transition-all duration-500`;
+        document.getElementById('hero-cla-w-used').textContent = `Đã dùng: ${formatPct(roundPct2(100 - cW))}%`;
+        document.getElementById('hero-cla-w-rem').textContent = `Còn: ${formatPct(cW)}%`;
+        document.getElementById('hero-cla-w-reset').textContent = cW >= 100
+          ? 'Đầy 100%'
+          : `Hồi: ${formatShortRefresh(acc.quotaLimits.claudeGpt.weekly && acc.quotaLimits.claudeGpt.weekly.resetAt)}`;
+        update5hPill(document.getElementById('hero-cla-5h-pill'), c5, c5Disabled);
+
+        // Tóm tắt trạng thái 5 giờ & thời gian hồi gần nhất
+        const g5Text = g5Disabled ? 'Tạm khóa' : `${formatPct(g5)}%`;
+        const c5Text = c5Disabled ? 'Tạm khóa' : `${formatPct(c5)}%`;
+        document.getElementById('percent-summary').textContent =
+          `Hạn mức 5 Giờ — Gemini: ${g5Text} • Claude/GPT: ${c5Text}`;
+
+        const next5h = getSoonestResetAt([
+          acc.quotaLimits.gemini.fiveHour,
+          acc.quotaLimits.claudeGpt.fiveHour
+        ]);
+        if (next5h) {
+          document.getElementById('reset-summary').textContent = `Hồi 5h gần nhất: ${formatShortRefresh(next5h)}`;
+        } else if (g5Disabled && c5Disabled) {
+          document.getElementById('reset-summary').textContent = 'Mốc 5h đang tạm khóa do hết hạn mức tuần';
+        } else {
+          document.getElementById('reset-summary').textContent = 'Tất cả hạn mức 5 giờ đang đầy 100%';
+        }
+
+        // Bật cảnh báo khi BẤT KỲ mốc Tuần hoặc 5h (không bị khóa) nào <= ngưỡng cảnh báo
+        const lowItems = [];
+        if (gW <= alertThreshold) lowItems.push({ label: 'Gemini Tuần', pct: gW });
+        if (cW <= alertThreshold) lowItems.push({ label: 'Claude/GPT Tuần', pct: cW });
+        if (!g5Disabled && g5 <= alertThreshold) lowItems.push({ label: 'Gemini 5h', pct: g5 });
+        if (!c5Disabled && c5 <= alertThreshold) lowItems.push({ label: 'Claude/GPT 5h', pct: c5 });
+
+        if (lowItems.length === 1) {
+          alertPill.classList.remove('hidden');
+          alertPill.textContent = `Thấp: ${lowItems[0].label} (${formatPct(lowItems[0].pct)}%)`;
+          alertPill.title = `${lowItems[0].label} còn ${formatPct(lowItems[0].pct)}% (≤ ${alertThreshold}%)`;
+        } else if (lowItems.length > 1) {
+          alertPill.classList.remove('hidden');
+          alertPill.textContent = `Cảnh báo: ${lowItems.length} mốc ≤ ${alertThreshold}%`;
+          alertPill.title = lowItems.map(i => `${i.label}: ${formatPct(i.pct)}%`).join(' • ');
+        } else {
+          alertPill.classList.add('hidden');
+          alertPill.removeAttribute('title');
+        }
       } else {
-        bar.className = 'h-full rounded-full progress-glow-normal transition-all duration-500';
-        alertPill.classList.add('hidden');
+        heroTitleEl.textContent = hasAnyData ? 'HẠN MỨC CÒN LẠI' : 'HẠN MỨC TUẦN CÒN LẠI';
+        heroSubtitleEl.textContent = hasAnyData
+          ? 'Tài khoản dùng chung 1 hạn mức'
+          : 'Chưa có dữ liệu đồng bộ cho tài khoản này';
+        heroSplitEl.classList.add('hidden');
+        heroFallbackEl.classList.remove('hidden');
+
+        document.getElementById('overall-pct-val').textContent = hasAnyData ? `${formatPct(avg)}%` : '--%';
+        const bar = document.getElementById('main-progress');
+        bar.style.width = hasAnyData ? `${avg.toFixed(2)}%` : '0%';
+        bar.className = `h-full rounded-full ${getBarGlowClass(avg, !hasAnyData)} transition-all duration-500`;
+        document.getElementById('overall-used-label').textContent = hasAnyData
+          ? `100% (Đã dùng ${formatPct(roundPct2(100 - avg))}%)`
+          : '100%';
+
+        if (hasAnyData) {
+          document.getElementById('percent-summary').textContent = `Còn lại ${formatPct(avg)}% trên 100% hạn mức`;
+          document.getElementById('reset-summary').textContent = acc.resetDays
+            ? `Làm mới sau ${acc.resetDays} ngày`
+            : 'Làm mới tiếp theo: --';
+        } else {
+          document.getElementById('percent-summary').textContent = 'Chưa có dữ liệu đồng bộ từ máy chủ Ubuntu / Cloud Vault';
+          document.getElementById('reset-summary').textContent = 'Làm mới tiếp theo: --';
+        }
+
+        if (hasAnyData && avg <= alertThreshold) {
+          alertPill.classList.remove('hidden');
+          alertPill.textContent = `Cảnh báo ≤ ${alertThreshold}%`;
+          alertPill.title = `Hạn mức còn ${formatPct(avg)}%`;
+        } else {
+          alertPill.classList.add('hidden');
+          alertPill.removeAttribute('title');
+        }
       }
 
       renderAccountMenu();
@@ -900,15 +1132,30 @@
         const isActive = acc.id === activeId;
         const { hasLimits, hasAnyData, gW, cW, avg } = getAccountPercentages(acc);
         const pctLabel = hasLimits
-          ? `Gemini ${formatPct(gW)}% • Claude ${formatPct(cW)}%`
+          ? `G ${formatPct(gW)}% · C ${formatPct(cW)}%`
           : (hasAnyData ? `Còn ${formatPct(avg)}%` : 'Chưa đồng bộ');
-        const barWidth = hasAnyData ? avg.toFixed(2) : '0';
+        const miniBarsHtml = hasLimits
+          ? `
+            <div class="mt-1.5 grid grid-cols-2 gap-1.5" title="Tuần — Gemini: ${formatPct(gW)}% · Claude/GPT: ${formatPct(cW)}%">
+              <div class="w-full h-1 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full ${getBarGlowClass(gW, false)}" style="width: ${gW.toFixed(2)}%;"></div>
+              </div>
+              <div class="w-full h-1 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full ${getBarGlowClass(cW, false)}" style="width: ${cW.toFixed(2)}%;"></div>
+              </div>
+            </div>
+          `
+          : `
+            <div class="mt-1.5 w-full h-1 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full ${getBarGlowClass(avg, !hasAnyData)}" style="width: ${hasAnyData ? avg.toFixed(2) : '0'}%;"></div>
+            </div>
+          `;
         return `
           <div class="px-3 py-2.5 hover:bg-slate-800/80 transition ${isActive ? 'bg-indigo-500/10' : ''}">
             <div class="flex items-center justify-between gap-2">
               <button onclick="switchAccount('${escapeHtml(acc.id)}')" class="flex-1 min-w-0 text-left">
                 <div class="text-xs font-medium truncate ${isActive ? 'text-cyan-300' : 'text-slate-200'}">${escapeHtml(acc.name)}</div>
-                <div class="text-[10px] text-slate-400 truncate">${escapeHtml(formatPlanLabel(acc.plan))} • ${pctLabel}</div>
+                <div class="text-[10px] text-slate-400 truncate">${escapeHtml(formatPlanLabel(acc.plan))} • <span class="font-mono text-slate-300">${pctLabel}</span></div>
               </button>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button onclick="openEditModal('${escapeHtml(acc.id)}')" class="text-[11px] text-slate-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-slate-700/60" title="Chỉnh sửa">✎</button>
@@ -916,9 +1163,7 @@
                 ${isActive ? '<span class="text-cyan-400 text-xs font-bold">✓</span>' : ''}
               </div>
             </div>
-            <div class="mt-1.5 w-full h-1 rounded-full bg-slate-800 overflow-hidden">
-              <div class="h-full rounded-full ${getBarGlowClass(avg, !hasAnyData)}" style="width: ${barWidth}%;"></div>
-            </div>
+            ${miniBarsHtml}
           </div>
         `;
       }).join('');
